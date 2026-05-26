@@ -1,0 +1,163 @@
+
+SVG namespace
+www.w3.org
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak - Nuha</title>
+    <style>
+        /* স্নিগ্ধ রাতের আকাশ ও ব্যাকগ্রাউন্ড */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #11052C 0%, #29124D 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* মিটমিট করা তারা */
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="1.5" fill="%23fff" opacity="0.8"/><circle cx="150" cy="80" r="2" fill="%23ffd700" opacity="0.6"/><circle cx="80" cy="180" r="1" fill="%23fff" opacity="0.9"/></svg>') repeat;
+            animation: twinkle 4s infinite alternate;
+            z-index: 0;
+        }
+
+        /* অনেক উপরে থাকা চাঁদ */
+        .moon-container {
+            position: absolute;
+            top: 20px; /* একদম উপরে নিয়ে যাওয়া হয়েছে */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            animation: glowMoon 3s infinite alternate;
+        }
+
+        .moon {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            box-shadow: inset -15px 5px 0 0 #ffd700; /* সোনালী বাঁকা চাঁদ */
+            transform: rotate(-15deg);
+        }
+
+        /* মূল পোস্টার কন্টেইনার */
+        .poster-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 85%;
+            max-width: 500px;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            margin-top: 50px; /* চাঁদের নিচ থেকে শুরু হবে */
+        }
+
+        /* টেক্সট ডিজাইন */
+        h2.dear-nuha {
+            font-size: 2rem;
+            color: #ffd700;
+            margin: 0 0 10px 0;
+            font-style: italic;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        h1.eid-text {
+            font-size: 3.5rem;
+            margin: 0 0 20px 0;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        /* স্পেশাল লাইন */
+        .special-quote {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 15px 0;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        /* নিচের মাটি এবং অ্যানিমেটেড গরু */
+        .ground {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 60px;
+            background: #0f1f14;
+            border-top: 2px solid #2e4d35;
+            z-index: 5;
+        }
+
+        /* গরু এবং মানুষের কন্টেইনার (হাঁটার অ্যানিমেশন) */
+        .walking-scene {
+            position: absolute;
+            bottom: 45px;
+            right: -250px; /* স্ক্রিনের বাইরে থেকে শুরু */
+            display: flex;
+            align-items: flex-end;
+            gap: 5px; /* মানুষ ও গরুর দূরত্ব */
+            animation: walkAcross 15s linear infinite;
+            z-index: 6;
+        }
+
+        /* মানুষ ও গরুর দোলানো অ্যানিমেশন */
+        .man, .cow {
+            animation: walkBounce 0.8s ease-in-out infinite alternate;
+        }
+
+        .rope {
+            position: absolute;
+            bottom: 40px; left: 35px; /* মানুষের হাত থেকে গরুর গলা পর্যন্ত */
+            width: 50px; height: 20px;
+            border-bottom: 2px solid #a67c00;
+            border-radius: 50%;
+        }
+
+        /* অ্যানিমেশনসমূহ */
+        @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 1; } }
+        @keyframes glowMoon { 0% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); } 100% { filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8)); } }
+        @keyframes walkAcross { 0% { transform: translateX(100%); } 100% { transform: translateX(-150vw); } }
+        @keyframes walkBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="moon-container">
+        <div class="moon"></div>
+    </div>
+
+    <div class="poster-card">
+        <h2 class="dear-nuha">Dear Precious Nuha,</h2>
+        <h1 class="eid-text">Eid Mubarak</h1>
+        
+        <div class="special-quote">
+            "She is a precious soul, <br>
+            a good personality she carries."
+        </div>
+        
+        <p style="color: #a0a0a0; font-size: 0.9rem;">Wishing you a beautiful and blessed Eid al-Adha.</p>
+    </div>
+
+    <div class="ground"></div>
+
+    <div class="walking-scene">
+        
+        <svg class="man" viewBox="0 0 50 100" width="40" height="80" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="15" r="10" fill="#ffccb3"/> <path d="M 15 8 Q 25 5 35 8" stroke="#333" stroke-width="4" fill="none"/> <rect x="15" y="25" width="20" height="40" rx="5" fill="#4a154b"/> <rect x="18" y="65" width="6" height="30" fill="#fff"/> <rect x="26" y="65" width="6" height="30" fill="#fff"/> <path d="M 15 30 L 5 50" stroke="#4a154b" stroke-width="5" stroke-linecap="round"/> <path d="M 35 30 L 45 45" stroke="#4a154b" stroke-width="5" stroke-linecap="round"/> </svg>
